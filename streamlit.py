@@ -76,18 +76,30 @@ def search_with_suggestions(query: str):
                 return
 
     # -------------------------------
-    # Display results (Option 1)
-    # -------------------------------
-    st.subheader("Top Results")
-    if processed_results:
+# Display results (Option 1)
+# -------------------------------
+st.subheader("Top Results")
+if processed_results:
+    # Ensure it's a list of dicts
+    if isinstance(processed_results, list):
         for r in processed_results:
-            st.markdown(f"**[{r['score']:.2f}] {r['source']}**")
-            st.write(r.get("summary", r["text"]))
-            if st.button(f"Select result", key=f"click_{r['score']}"):
+            # Some entries may not have score/source keys
+            score = r.get("score", 0)
+            source = r.get("source", "unknown")
+            text = r.get("summary", r.get("text", ""))
+
+            st.markdown(f"**[{score:.2f}] {source}**")
+            st.write(text)
+
+            if st.button(f"Select result", key=f"click_{score}"):
                 log_click(query, r)
                 st.success("Click recorded")
     else:
-        st.write("No results found.")
+        # Fallback: processed_results is a string or single object
+        st.write(processed_results)
+else:
+    st.write("No results found.")
+
 
     # -------------------------------
     # Optional: Display clusters if postprocess returns them

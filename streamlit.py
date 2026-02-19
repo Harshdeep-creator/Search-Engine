@@ -57,6 +57,10 @@ def search_with_suggestions(query: str):
     # Postprocess results (summarization)
     processed_results = postprocess(results, summarize=True, min_score=0.05)
 
+
+    st.write("Raw search output:", output)
+    st.write("Processed results:", processed_results)
+
     # -------------------------------
     # Display suggestions
     # -------------------------------

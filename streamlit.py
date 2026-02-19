@@ -40,6 +40,7 @@ search_triggered = st.button("Search")
 # -------------------------------
 def search_with_suggestions(query: str):
     if not query.strip():
+        st.warning("Please enter a valid query.")
         return
 
     st.session_state.query = query
@@ -50,8 +51,8 @@ def search_with_suggestions(query: str):
 
     # Run search
     output = search(query, filters={"source": source_filter, "type": type_filter})
-    results = output["results"]
-    suggestions = output["suggestions"]
+    results = output.get("results", [])
+    suggestions = output.get("suggestions", {})
 
     # Postprocess results (summarization)
     processed_results = postprocess(results, summarize=True, min_score=0.05)
@@ -80,13 +81,26 @@ def search_with_suggestions(query: str):
     # Display results
     # -------------------------------
     st.subheader("Top Results")
-    for r in processed_results:
-        st.markdown(f"**[{r['score']}] {r['source']}**")
-        st.write(r.get("summary", r["text"]))
+    if not processed_results:
+        st.info("No results found for this query.")
+        return
 
-        if st.button(f"Select result {r['rank']}", key=f"click_{r['rank']}"):
-            log_click(query, r['rank'] - 1)
-            st.success("Click recorded")
+    for r in processed_results:
+        if isinstance(r, dict):
+            with st.expander(f"Score: {r.get('score', 'N/A')} | Source: {r.get('source', 'Unknown')}"):
+                st.markdown(f"**Source:** {r.get('source', 'Unknown')}")
+                st.markdown(f"**Score:** {r.get('score', 'N/A')}")
+                st.write(r.get("summary", r.get("text", "No content available")))
+
+                # Copy button
+                st.code(r.get("summary", r.get("text", "")), language="text")
+
+                # Log click
+                if st.button(f"Select result {r.get('rank', '?')}", key=f"click_{r.get('rank', '?')}"):
+                    log_click(query, r.get('rank', 0))
+                    st.success("Click recorded")
+        else:
+            st.write(r)
 
 # -------------------------------
 # Trigger search

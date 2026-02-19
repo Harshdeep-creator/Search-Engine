@@ -1,0 +1,205 @@
+[
+  {
+    "chunk_id": 0,
+    "doc_id": 0,
+    "filename": "black_holes.txt",
+    "filepath": "data\\docs\\black_holes.txt",
+    "text": "black holes form when massive stars collapse under their own gravity after exhausting nuclear fuel. the core compresses to an extremely dense state, creating a region where gravity is so strong that not even light can escape. the boundary surrounding a black hole is called the event horizon. inside this boundary, escape becomes impossible. at the center lies the singularity, a point where density becomes infinite according to general relativity. black holes can grow by absorbing matter or merging with other black holes. supermassive black holes exist at the centers of most galaxies, including the milky way. matter falling into a black hole forms an accretion disk that emits x-rays. black holes were predicted by einsteins theory of relativity. gravitational waves can be produced when black holes collide."
+  },
+  {
+    "chunk_id": 1,
+    "doc_id": 1,
+    "filename": "cancer_detection.txt",
+    "filepath": "data\\docs\\cancer_detection.txt",
+    "text": "cancer detection involves identifying abnormal cell growth at early stages. screening methods include mammography and biopsies. biomarkers help detect specific cancer types. early detection increases survival rates. machine learning models assist in pattern recognition within medical data. personalized medicine tailors treatment strategies."
+  },
+  {
+    "chunk_id": 2,
+    "doc_id": 2,
+    "filename": "climate_change.txt",
+    "filepath": "data\\docs\\climate_change.txt",
+    "text": "climate change refers to long-term shifts in global temperatures and weather patterns. human activities, especially fossil fuel combustion, increase greenhouse gas concentrations. effects include rising sea levels and extreme weather events. renewable energy reduces emissions. international agreements aim to limit warming."
+  },
+  {
+    "chunk_id": 3,
+    "doc_id": 3,
+    "filename": "computer_vision.txt",
+    "filepath": "data\\docs\\computer_vision.txt",
+    "text": "computer vision enables machines to interpret visual information from images and videos. techniques include image classification, object detection, and segmentation. convolutional neural networks are widely used. applications include facial recognition, medical imaging analysis, and autonomous vehicles. data augmentation improves model robustness. performance is evaluated using metrics such as accuracy and intersection over union."
+  },
+  {
+    "chunk_id": 4,
+    "doc_id": 4,
+    "filename": "cosmic_inflation.txt",
+    "filepath": "data\\docs\\cosmic_inflation.txt",
+    "text": "cosmic inflation is a theory proposing that the universe underwent rapid exponential expansion immediately after the big bang. this expansion occurred within a tiny fraction of a second. inflation explains the uniform temperature of the cosmic microwave background radiation. it also accounts for the large-scale structure of the universe. quantum fluctuations during inflation were stretched to cosmic scales, becoming seeds for galaxy formation. the theory solves problems like the horizon and flatness problems. inflation suggests the universe may be much larger than the observable region."
+  },
+  {
+    "chunk_id": 5,
+    "doc_id": 5,
+    "filename": "cryptocurrency.txt",
+    "filepath": "data\\docs\\cryptocurrency.txt",
+    "text": "cryptocurrency is digital currency secured by cryptography and blockchain technology. transactions are recorded on decentralized ledgers. bitcoin was the first widely adopted cryptocurrency. smart contracts enable programmable transactions. prices are highly volatile. regulation varies by country."
+  },
+  {
+    "chunk_id": 6,
+    "doc_id": 6,
+    "filename": "dark_matter.txt",
+    "filepath": "data\\docs\\dark_matter.txt",
+    "text": "dark matter is a form of matter that does not emit, absorb, or reflect light, making it invisible to telescopes. its existence is inferred from gravitational effects on visible matter, radiation, and the large-scale structure of the universe. galaxies rotate faster than expected based on visible mass alone, suggesting additional unseen mass. dark matter makes up about 27 percent of the universes total energy density. it interacts primarily through gravity. possible candidates include weakly interacting massive particles and axions. dark matter played a crucial role in galaxy formation by providing gravitational scaffolding. despite decades of research, it has not been directly detected in laboratories."
+  },
+  {
+    "chunk_id": 7,
+    "doc_id": 7,
+    "filename": "deep_learning.txt",
+    "filepath": "data\\docs\\deep_learning.txt",
+    "text": "deep learning uses neural networks with multiple hidden layers to model complex patterns. it excels in tasks such as image recognition and speech processing. convolutional neural networks are used for images, while recurrent and transformer models are used for sequential data. deep learning requires large datasets and high computational power. gpus accelerate training. representation learning allows models to automatically extract features from raw data."
+  },
+  {
+    "chunk_id": 8,
+    "doc_id": 8,
+    "filename": "exoplanets.txt",
+    "filepath": "data\\docs\\exoplanets.txt",
+    "text": "exoplanets are planets that orbit stars outside our solar system. thousands have been discovered using methods such as the transit method and radial velocity measurements. some exoplanets are gas giants, while others are rocky like earth. the habitable zone refers to the region around a star where liquid water could exist. scientists analyze atmospheres of exoplanets to search for biosignatures. space telescopes have greatly increased detection rates. studying exoplanets helps understand planetary formation and the possibility of life elsewhere."
+  },
+  {
+    "chunk_id": 9,
+    "doc_id": 9,
+    "filename": "genetics.txt",
+    "filepath": "data\\docs\\genetics.txt",
+    "text": "genetics studies genes, dna, and heredity. mutations can cause inherited disorders. genome sequencing reveals genetic variations. crispr technology enables gene editing. genetic research advances personalized medicine. epigenetics examines how gene expression changes without altering dna sequence."
+  },
+  {
+    "chunk_id": 10,
+    "doc_id": 10,
+    "filename": "gravitational_waves.txt",
+    "filepath": "data\\docs\\gravitational_waves.txt",
+    "text": "gravitational waves are ripples in spacetime produced by accelerating massive objects, such as merging black holes or neutron stars. they were predicted by general relativity. these waves carry energy across the universe. detection requires extremely sensitive instruments that measure tiny distortions in spacetime. the first confirmed detection provided direct evidence of black hole mergers. gravitational wave astronomy opens a new way to observe cosmic events."
+  },
+  {
+    "chunk_id": 11,
+    "doc_id": 11,
+    "filename": "history.txt",
+    "filepath": "data\\docs\\history.txt",
+    "text": "history studies past events and human societies. it examines political, economic, and cultural developments. primary sources provide firsthand accounts. historical analysis interprets causes and consequences. understanding history helps explain present conditions."
+  },
+  {
+    "chunk_id": 12,
+    "doc_id": 12,
+    "filename": "inflation.txt",
+    "filepath": "data\\docs\\inflation.txt",
+    "text": "inflation refers to the rise in general price levels over time. it reduces purchasing power. central banks adjust interest rates to manage inflation. causes include demand-pull and cost-push factors. moderate inflation supports economic growth, while hyperinflation destabilizes economies."
+  },
+  {
+    "chunk_id": 13,
+    "doc_id": 13,
+    "filename": "machine_learning.txt",
+    "filepath": "data\\docs\\machine_learning.txt",
+    "text": "machine learning is a subset of artificial intelligence that enables systems to learn from data without explicit programming. algorithms identify patterns and make predictions based on training data. common approaches include supervised learning, unsupervised learning, and semi-supervised learning. applications include recommendation systems, fraud detection, and medical diagnosis. model performance depends on data quality and feature engineering. overfitting occurs when a model memorizes training data but fails to generalize."
+  },
+  {
+    "chunk_id": 14,
+    "doc_id": 14,
+    "filename": "medical_imaging.txt",
+    "filepath": "data\\docs\\medical_imaging.txt",
+    "text": "medical imaging uses technologies such as mri, ct scans, and x-rays to visualize internal body structures. it aids in diagnosis and treatment planning. image analysis algorithms assist radiologists. early detection improves patient outcomes. advances in ai enhance accuracy and efficiency. imaging plays a key role in oncology and neurology."
+  },
+  {
+    "chunk_id": 15,
+    "doc_id": 15,
+    "filename": "neural_networks.txt",
+    "filepath": "data\\docs\\neural_networks.txt",
+    "text": "neural networks consist of layers of interconnected nodes inspired by biological neurons. each connection has a weight adjusted during training. activation functions introduce non-linearity. backpropagation updates weights to minimize loss. neural networks can approximate complex functions. they are foundational to deep learning systems."
+  },
+  {
+    "chunk_id": 16,
+    "doc_id": 16,
+    "filename": "neuroscience.txt",
+    "filepath": "data\\docs\\neuroscience.txt",
+    "text": "neuroscience studies the structure and function of the nervous system. the brain controls cognition, emotion, and movement. neurons communicate via electrical and chemical signals. neuroimaging techniques map brain activity. disorders include alzheimers disease and parkinsons disease. research explores consciousness and neural plasticity."
+  },
+  {
+    "chunk_id": 17,
+    "doc_id": 17,
+    "filename": "NLP.txt",
+    "filepath": "data\\docs\\NLP.txt",
+    "text": "natural language processing enables machines to understand and generate human language. tasks include text classification, sentiment analysis, translation, and question answering. tokenization and embeddings convert text into numerical form. language models learn contextual relationships between words. applications include chatbots and virtual assistants. evaluation metrics include accuracy, precision, recall, and bleu score."
+  },
+  {
+    "chunk_id": 18,
+    "doc_id": 18,
+    "filename": "philosophy.txt",
+    "filepath": "data\\docs\\philosophy.txt",
+    "text": "philosophy explores fundamental questions about existence, knowledge, ethics, and reason. major branches include metaphysics, epistemology, and ethics. philosophers analyze arguments logically. debates examine free will and morality. philosophy influences science and political theory."
+  },
+  {
+    "chunk_id": 19,
+    "doc_id": 19,
+    "filename": "psychology.txt",
+    "filepath": "data\\docs\\psychology.txt",
+    "text": "psychology studies human behavior and mental processes. branches include cognitive, social, and clinical psychology. research methods include experiments and surveys. the brain influences thoughts and emotions. therapy treats mental health disorders. behavioral theories explain learning patterns."
+  },
+  {
+    "chunk_id": 20,
+    "doc_id": 20,
+    "filename": "quantum_mechanics.txt",
+    "filepath": "data\\docs\\quantum_mechanics.txt",
+    "text": "quantum mechanics describes the behavior of particles at atomic and subatomic scales. it introduces concepts such as wave-particle duality and quantum superposition. particles can exist in multiple states simultaneously until measured. the uncertainty principle states that certain properties, like position and momentum, cannot be precisely known at the same time. quantum entanglement links particles in such a way that measuring one instantly affects the other, regardless of distance. quantum theory underlies technologies like semiconductors and lasers. it challenges classical intuition about reality."
+  },
+  {
+    "chunk_id": 21,
+    "doc_id": 21,
+    "filename": "reinforcement_learning.txt",
+    "filepath": "data\\docs\\reinforcement_learning.txt",
+    "text": "reinforcement learning involves agents learning through interaction with an environment. the agent takes actions and receives rewards or penalties. the goal is to maximize cumulative reward. policies determine action selection. algorithms include q-learning and policy gradients. applications include robotics and game playing. exploration versus exploitation is a key challenge."
+  },
+  {
+    "chunk_id": 22,
+    "doc_id": 22,
+    "filename": "relativity.txt",
+    "filepath": "data\\docs\\relativity.txt",
+    "text": "relativity includes special relativity and general relativity, developed by albert einstein. special relativity states that the speed of light is constant for all observers and introduces time dilation and length contraction. general relativity describes gravity as the curvature of spacetime caused by mass and energy. massive objects bend spacetime, influencing the motion of planets and light. predictions include gravitational lensing and black holes. time passes differently in strong gravitational fields. relativity has been experimentally confirmed many times."
+  },
+  {
+    "chunk_id": 23,
+    "doc_id": 23,
+    "filename": "space_missions.txt",
+    "filepath": "data\\docs\\space_missions.txt",
+    "text": "space missions involve launching spacecraft for exploration and research. missions study planets, moons, and deep space. satellites support communication and navigation. robotic probes collect scientific data. human missions advance technological innovation. international collaboration enhances space exploration efforts."
+  },
+  {
+    "chunk_id": 24,
+    "doc_id": 24,
+    "filename": "startups.txt",
+    "filepath": "data\\docs\\startups.txt",
+    "text": "startups are newly established businesses focused on innovation and growth. they often operate in technology sectors. funding stages include seed, series a, and beyond. product-market fit is critical. rapid scaling is a common goal. risk and uncertainty are high."
+  },
+  {
+    "chunk_id": 25,
+    "doc_id": 25,
+    "filename": "stock_markets.txt",
+    "filepath": "data\\docs\\stock_markets.txt",
+    "text": "stock markets facilitate buying and selling of company shares. prices fluctuate based on supply and demand. investors analyze financial statements and economic indicators. market indices track overall performance. diversification reduces risk. volatility reflects uncertainty."
+  },
+  {
+    "chunk_id": 26,
+    "doc_id": 26,
+    "filename": "transformers.txt",
+    "filepath": "data\\docs\\transformers.txt",
+    "text": "transformers are neural network architectures based on self-attention mechanisms. they process entire sequences simultaneously rather than sequentially. attention allows models to weigh the importance of different words in context. transformers power modern language models and translation systems. they scale effectively with large datasets and compute resources."
+  },
+  {
+    "chunk_id": 27,
+    "doc_id": 27,
+    "filename": "vaccines.txt",
+    "filepath": "data\\docs\\vaccines.txt",
+    "text": "vaccines stimulate the immune system to recognize and fight pathogens. they use weakened or inactivated forms of viruses or genetic material. immunization prevents infectious diseases and reduces transmission. herd immunity protects vulnerable populations. vaccine development involves clinical trials to ensure safety and efficacy."
+  },
+  {
+    "chunk_id": 28,
+    "doc_id": 28,
+    "filename": "venture_capital.txt",
+    "filepath": "data\\docs\\venture_capital.txt",
+    "text": "venture capital is funding provided to early-stage companies with high growth potential. investors receive equity in exchange. venture capital firms evaluate market opportunity and founding teams. exit strategies include acquisitions and ipos. high risk is balanced by potential high returns."
+  }
+]

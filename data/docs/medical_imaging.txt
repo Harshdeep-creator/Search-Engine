@@ -1,0 +1,1 @@
+Medical imaging uses technologies such as MRI, CT scans, and X-rays to visualize internal body structures. It aids in diagnosis and treatment planning. Image analysis algorithms assist radiologists. Early detection improves patient outcomes. Advances in AI enhance accuracy and efficiency. Imaging plays a key role in oncology and neurology.

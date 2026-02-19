@@ -1,0 +1,1 @@
+Neural networks consist of layers of interconnected nodes inspired by biological neurons. Each connection has a weight adjusted during training. Activation functions introduce non-linearity. Backpropagation updates weights to minimize loss. Neural networks can approximate complex functions. They are foundational to deep learning systems.

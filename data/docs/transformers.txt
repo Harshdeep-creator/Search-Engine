@@ -1,0 +1,1 @@
+Transformers are neural network architectures based on self-attention mechanisms. They process entire sequences simultaneously rather than sequentially. Attention allows models to weigh the importance of different words in context. Transformers power modern language models and translation systems. They scale effectively with large datasets and compute resources.

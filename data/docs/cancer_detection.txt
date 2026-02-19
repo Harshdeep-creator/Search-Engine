@@ -1,0 +1,1 @@
+Cancer detection involves identifying abnormal cell growth at early stages. Screening methods include mammography and biopsies. Biomarkers help detect specific cancer types. Early detection increases survival rates. Machine learning models assist in pattern recognition within medical data. Personalized medicine tailors treatment strategies.

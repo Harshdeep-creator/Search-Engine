@@ -1,0 +1,1 @@
+Reinforcement learning involves agents learning through interaction with an environment. The agent takes actions and receives rewards or penalties. The goal is to maximize cumulative reward. Policies determine action selection. Algorithms include Q-learning and policy gradients. Applications include robotics and game playing. Exploration versus exploitation is a key challenge.

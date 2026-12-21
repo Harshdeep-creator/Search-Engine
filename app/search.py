@@ -269,7 +269,7 @@ def search(
             "source": meta.get("source", "unknown"),
             "date": meta.get("date"),
             "type": meta.get("type"),
-            "text": chunks[idx]["text"][:300] + "..."
+            "text": chunks[idx]["text"][:300] + ("..." if len(chunks[idx]["text"]) > 300 else "")
         })
 
     # 6. Suggestions

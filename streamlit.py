@@ -75,41 +75,41 @@ def search_with_suggestions(query: str):
                 search_with_suggestions(q)
                 return
 
+        # -------------------------------
+    # Display results (Option 1)
     # -------------------------------
-# Display results (Option 1)
-# -------------------------------
-st.subheader("Top Results")
-if processed_results:
-    # Ensure it's a list of dicts
-    if isinstance(processed_results, list):
-        for r in processed_results:
-            # Some entries may not have score/source keys
-            score = r.get("score", 0)
-            source = r.get("source", "unknown")
-            text = r.get("summary", r.get("text", ""))
+    st.subheader("Top Results")
+    if processed_results:
+        # Ensure it's a list of dicts
+        if isinstance(processed_results, list):
+            for r in processed_results:
+                # Some entries may not have score/source keys
+                score = r.get("score", 0)
+                source = r.get("source", "unknown")
+                text = r.get("summary", r.get("text", ""))
 
-            st.markdown(f"**[{score:.2f}] {source}**")
-            st.write(text)
+                st.markdown(f"**[{score:.2f}] {source}**")
+                st.write(text)
 
-            if st.button(f"Select result", key=f"click_{score}"):
-                log_click(query, r)
-                st.success("Click recorded")
+                if st.button(f"Select result", key=f"click_{score}"):
+                    log_click(query, r)
+                    st.success("Click recorded")
+        else:
+            # Fallback: processed_results is a string or single object
+            st.write(processed_results)
     else:
-        # Fallback: processed_results is a string or single object
-        st.write(processed_results)
-else:
-    st.write("No results found.")
+        st.write("No results found.")
 
 
-    # -------------------------------
-    # Optional: Display clusters if postprocess returns them
-    # -------------------------------
-    if hasattr(processed_results, "clusters") and processed_results.clusters:
-        st.subheader("Clusters")
-        for cluster_name, docs in processed_results.clusters.items():
-            st.markdown(f"**{cluster_name}**")
-            for doc in docs:
-                st.write(doc.get("summary", doc["text"]))
+        # -------------------------------
+        # Optional: Display clusters if postprocess returns them
+        # -------------------------------
+        if hasattr(processed_results, "clusters") and processed_results.clusters:
+            st.subheader("Clusters")
+            for cluster_name, docs in processed_results.clusters.items():
+                st.markdown(f"**{cluster_name}**")
+                for doc in docs:
+                    st.write(doc.get("summary", doc["text"]))
 
 # -------------------------------
 # Trigger search

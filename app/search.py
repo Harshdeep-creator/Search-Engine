@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from collections import Counter
 from typing import List, Dict, Optional
 
@@ -99,10 +100,10 @@ SYNONYMS = {
 def expand_query(query: str) -> List[str]:
 
     expanded = [query]
-    q = query.lower()
+    q = " ".join(query.lower().split())
 
     for key, values in SYNONYMS.items():
-        if key in q:
+        if re.search(rf"\b{re.escape(key)}\b", q):
             expanded.extend(values)
 
     return list(set(expanded))

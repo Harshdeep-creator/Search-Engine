@@ -17,6 +17,14 @@ if "user_history" not in st.session_state:
     st.session_state.user_history = []
 if "query" not in st.session_state:
     st.session_state.query = ""
+if "active_query" not in st.session_state:
+    st.session_state.active_query = ""
+if "pending_query" not in st.session_state:
+    st.session_state.pending_query = None
+if "search_output" not in st.session_state:
+    st.session_state.search_output = None
+if "processed_results" not in st.session_state:
+    st.session_state.processed_results = None
 
 # -------------------------------
 # Sidebar: Filters & Analytics
@@ -26,25 +34,31 @@ source_filter = st.sidebar.text_input("Source (optional)")
 type_filter = st.sidebar.text_input("Doc Type (optional)")
 
 st.sidebar.header("Top Queries")
-top_queries = get_top_queries(5)
-if top_queries:
-    for q, c in top_queries:
-        st.sidebar.write(f"{q} ({c})")
+top_queries_container = st.sidebar.container()
 
 # -------------------------------
 # Main search input
 # -------------------------------
-query_input = st.text_input("Enter search query:", value=st.session_state.query)
-search_triggered = st.button("Search")
+with st.form("search_form"):
+    query_input = st.text_input(
+        "Enter search query:",
+        key="query"
+    )
+    search_triggered = st.form_submit_button("Search")
 
 # -------------------------------
-# Search function wrapper
+# Search callbacks & helpers
 # -------------------------------
-def search_with_suggestions(query: str):
+def select_suggestion(query: str):
+    st.session_state.query = query
+    st.session_state.pending_query = query
+
+
+def run_search(query: str):
     if not query.strip():
         return
 
-    st.session_state.query = query
+    st.session_state.active_query = query
     st.session_state.user_history.append(query)
 
     # Log query
@@ -56,6 +70,11 @@ def search_with_suggestions(query: str):
     # Option 2: Postprocess results
     processed_results = postprocess(output["results"], summarize=True, min_score=0.05)
 
+    st.session_state.search_output = output
+    st.session_state.processed_results = processed_results
+
+
+def render_results(query: str, output: dict, processed_results):
     # -------------------------------
     # Display suggestions
     # -------------------------------
@@ -65,15 +84,21 @@ def search_with_suggestions(query: str):
     if suggestions.get("did_you_mean"):
         st.info("Did you mean:")
         for q in suggestions["did_you_mean"]:
-            if st.button(f"🔹 {q}", key=f"didyou_{q}"):
-                search_with_suggestions(q)
-                return
+            st.button(
+                f"🔹 {q}",
+                key=f"didyou_{q}",
+                on_click=select_suggestion,
+                args=(q,),
+            )
     if suggestions.get("related_searches"):
         st.info("Related searches:")
         for q in suggestions["related_searches"]:
-            if st.button(f"🔹 {q}", key=f"related_{q}"):
-                search_with_suggestions(q)
-                return
+            st.button(
+                f"🔹 {q}",
+                key=f"related_{q}",
+                on_click=select_suggestion,
+                args=(q,),
+            )
 
         # -------------------------------
     # Display results (Option 1)
@@ -114,5 +139,22 @@ def search_with_suggestions(query: str):
 # -------------------------------
 # Trigger search
 # -------------------------------
-if search_triggered or query_input:
-    search_with_suggestions(query_input)
+if search_triggered:
+    run_search(query_input)
+elif st.session_state.pending_query is not None:
+    pending_query = st.session_state.pending_query
+    st.session_state.pending_query = None
+    run_search(pending_query)
+
+with top_queries_container:
+    top_queries = get_top_queries(5)
+    if top_queries:
+        for q, c in top_queries:
+            st.write(f"{q} ({c})")
+
+if st.session_state.search_output is not None:
+    render_results(
+        st.session_state.active_query,
+        st.session_state.search_output,
+        st.session_state.processed_results,
+    )

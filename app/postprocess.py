@@ -134,7 +134,7 @@ def cluster_results(
 
     embedder = get_embedder()
 
-    texts = [r["text"] for r in results]
+    texts = [r.get("text") or r.get("summary", "") for r in results]
     emb = embedder.encode(texts)
 
     kmeans = KMeans(
@@ -180,10 +180,10 @@ def postprocess(
     doc_type: Optional[str] = None,
     min_score: float = 0.0,
     summarize: bool = True,
-    personalize: bool = True,
+    personalize: bool = False,
     cluster: bool = True,
     user_history: Optional[List[str]] = None,
-) -> Dict:
+) -> List[Dict]:
 
     logger.info("Postprocessing search results")
 
@@ -206,16 +206,9 @@ def postprocess(
             user_history
         )
 
-    # 4. Formatting
-    results = format_results(results)
-
-    # 5. Clustering
-    clusters = None
-
+    # 4. Clustering (while raw `text` is still present)
     if cluster:
-        clusters = cluster_results(results)
+        cluster_results(results)
 
-    return {
-        "results": results,
-        "clusters": clusters,
-    }
+    # 5. Formatting
+    return format_results(results)

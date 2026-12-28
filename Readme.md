@@ -6,7 +6,7 @@ A semantic search engine that uses sentence embeddings and FAISS to retrieve rel
 
 - Semantic search using sentence-transformer embeddings.
 - Fast similarity search using FAISS.
-- Automatic query correction and related search suggestions.
+- "Did you mean" and related search suggestions.
 - Document ingestion and text preprocessing.
 - Incremental indexing of new document chunks.
 - Command-line and Streamlit interfaces.

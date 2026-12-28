@@ -2,13 +2,16 @@ import json
 import os
 import re
 from collections import Counter
-from typing import List, Dict, Optional
+from typing import List, Dict, Mapping, Optional
 
 import faiss
 import numpy as np
-from rapidfuzz import process, fuzz
+from rapidfuzz import fuzz
+from rapidfuzz.distance import OSA, Levenshtein
 from sentence_transformers import SentenceTransformer
 from loguru import logger
+
+from app.analytics import queries_log
 
 
 # -------------------------------------------------
@@ -59,30 +62,79 @@ for c in chunks:
 
 VOCAB_WORDS = list(VOCAB.keys())
 
+# Every indexed word, without punctuation and including short words.
+# Used for typo checks; VOCAB_WORDS above only feeds tab completion.
+WORD_RE = re.compile(r"[^\W_]+")
+
+KNOWN_WORDS = {
+    w for c in chunks for w in WORD_RE.findall(c["text"].lower())
+}
+
 
 # -------------------------------------------------
 # Typo correction
 # -------------------------------------------------
 
+# Minimum fuzz.ratio (0-100) for a known word to count as a correction
+CORRECTION_CUTOFF = 85
+
+# Shorter words are never corrected: one edit turns "code" into "core"
+MIN_CORRECTION_LENGTH = 5
+
+
+def _needs_correction(word: str) -> bool:
+
+    if word in KNOWN_WORDS or len(word) < MIN_CORRECTION_LENGTH:
+        return False
+
+    # Skip numbers/identifiers, and non-ASCII words (the index strips them)
+    if not (word.isascii() and word.isalpha()):
+        return False
+
+    # A singular or plural of a known word is spelled correctly, even if the
+    # documents only use the other form ("planet" vs "planets").
+    if word + "s" in KNOWN_WORDS:
+        return False
+
+    return not (word.endswith("s") and word[:-1] in KNOWN_WORDS)
+
+
+def _is_correction(word: str, candidate: str) -> bool:
+
+    if fuzz.ratio(word, candidate) >= CORRECTION_CUTOFF:
+        return True
+
+    # Swapped neighbouring letters are a common typo that fuzz.ratio scores
+    # too low ("nueral" -> "neural" is 83). A swap is 1 edit in OSA but 2 in
+    # Levenshtein; checking both rejects substitutions ("train" -> "brain").
+    return (
+        OSA.distance(word, candidate) == 1
+        and Levenshtein.distance(word, candidate) == 2
+    )
+
+
 def correct_query(query: str) -> str:
+    """
+    Return the query with misspelled words replaced, the rest left as typed.
+    """
 
-    words = query.lower().split()
-    fixed = []
+    def fix(match):
 
-    for w in words:
+        word = match.group().lower()
 
-        cutoff = 70 if len(w) <= 5 else 85
+        if not _needs_correction(word):
+            return match.group()
 
-        match = process.extractOne(
-            w,
-            VOCAB_WORDS,
-            scorer=fuzz.ratio,
-            score_cutoff=cutoff,
+        candidates = [w for w in KNOWN_WORDS if _is_correction(word, w)]
+
+        # Break score ties alphabetically so the result is stable across runs
+        return min(
+            candidates,
+            key=lambda w: (-fuzz.ratio(word, w), w),
+            default=match.group(),
         )
 
-        fixed.append(match[0] if match else w)
-
-    return " ".join(fixed)
+    return WORD_RE.sub(fix, query)
 
 
 # -------------------------------------------------
@@ -147,19 +199,51 @@ def suggest_related_queries(query: str, k: int = 3) -> List[str]:
 # Did you mean
 # -------------------------------------------------
 
-def did_you_mean(query: str) -> List[str]:
+def _match_past_query(
+    query: str,
+    history: Mapping[str, int],
+) -> Optional[str]:
+    """
+    Most frequent past query that corrects this one word for word.
+    """
 
-    matches = process.extract(
-        query,
-        VOCAB_WORDS,
-        scorer=fuzz.token_sort_ratio,
-        limit=3
-    )
+    words = WORD_RE.findall(query.lower())
+    matches = []
 
-    return [
-        m[0] for m in matches
-        if m[1] >= 75 and m[0] != query
-    ]
+    for past, count in list(history.items()):
+
+        past_words = WORD_RE.findall(past.lower())
+
+        # Callers log a query before searching, so history contains typos,
+        # including the current one. Only trust fully known past queries.
+        if len(past_words) != len(words) or not KNOWN_WORDS.issuperset(past_words):
+            continue
+
+        if all(
+            p == w or (_needs_correction(w) and _is_correction(w, p))
+            for w, p in zip(words, past_words)
+        ):
+            matches.append((-count, past.strip()))
+
+    return min(matches)[1] if matches else None
+
+
+def did_you_mean(
+    query: str,
+    history: Optional[Mapping[str, int]] = None,
+) -> Optional[str]:
+    """
+    Suggest a full corrected phrase, or None if there is nothing to correct.
+
+    history maps past queries to their counts.
+    """
+
+    corrected = correct_query(query)
+
+    if corrected.lower() == query.lower():
+        return None
+
+    return _match_past_query(query, history or {}) or corrected
 
 
 # -------------------------------------------------
@@ -202,21 +286,16 @@ def search(
     filters: Optional[Dict] = None,
 ) -> Dict:
 
-    original = query
+    # 1. Expand (always the query as typed; corrections are only suggested)
+    expanded = expand_query(query)
 
-    # 1. Correct
-    fixed = correct_query(query)
-
-    # 2. Expand
-    expanded = expand_query(fixed)
-
-    # 3. Embed
+    # 2. Embed
     embeddings = model.encode(
         expanded,
         normalize_embeddings=True
     )
 
-    # 4. Vector search
+    # 3. Vector search
     scores = {}
 
     for emb in embeddings:
@@ -242,7 +321,7 @@ def search(
         reverse=True
     )[:top_k]
 
-    # 5. Build results
+    # 4. Build results
     results = []
 
     for idx, score in ranked:
@@ -273,19 +352,18 @@ def search(
             "text": chunks[idx]["text"][:300] + ("..." if len(chunks[idx]["text"]) > 300 else "")
         })
 
-    # 6. Suggestions
+    # 5. Suggestions
     suggestions = {
-        "corrected_query": fixed if fixed != original else None,
-        "did_you_mean": did_you_mean(original),
+        "did_you_mean": did_you_mean(query, queries_log),
         "related_searches": [],
     }
 
     if not results or results[0]["score"] < 0.25:
 
-        suggestions["related_searches"] = suggest_related_queries(fixed)
+        suggestions["related_searches"] = suggest_related_queries(query)
 
     return {
-        "query": original,
+        "query": query,
         "results": results,
         "suggestions": suggestions,
     }
@@ -310,13 +388,8 @@ if __name__ == "__main__":
 
         s = out["suggestions"]
 
-        if s["corrected_query"]:
-            print(f"\nCorrected → {s['corrected_query']}")
-
         if s["did_you_mean"]:
-            print("\nDid you mean:")
-            for q in s["did_you_mean"]:
-                print(" •", q)
+            print(f"\nDid you mean: {s['did_you_mean']}?")
 
         if s["related_searches"]:
             print("\nRelated:")

@@ -103,7 +103,7 @@ logger.info(f"FAISS index now contains {index.ntotal} vectors")
 # -------------------------------------------------
 for idx, chunk in zip(new_ids, new_chunks):
     metadata[str(idx)] = {
-        "source": chunk.get("source", "unknown"),
+        "source": chunk.get("filename", "unknown"),
         "doc_id": chunk.get("doc_id"),
     }
 

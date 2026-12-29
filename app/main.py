@@ -73,15 +73,8 @@ def main():
         # Suggestions
         # ---------------------------------------------
 
-        if suggestions.get("corrected_query"):
-            print(
-                f"\nCorrected → {suggestions['corrected_query']}"
-            )
-
         if suggestions.get("did_you_mean"):
-            print("\nDid you mean:")
-            for q in suggestions["did_you_mean"]:
-                print(" •", q)
+            print(f"\nDid you mean: {suggestions['did_you_mean']}?")
 
         if suggestions.get("related_searches"):
             print("\nRelated searches:")

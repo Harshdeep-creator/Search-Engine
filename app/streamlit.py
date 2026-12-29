@@ -63,15 +63,11 @@ def search_with_suggestions(query: str):
     # -------------------------------
     # Display suggestions
     # -------------------------------
-    if suggestions.get("corrected_query"):
-        st.info(f"Corrected query → {suggestions['corrected_query']}")
-
     if suggestions.get("did_you_mean"):
-        st.info("Did you mean:")
-        for q in suggestions["did_you_mean"]:
-            if st.button(f"🔹 {q}", key=f"didyou_{q}"):
-                search_with_suggestions(q)
-                return
+        q = suggestions["did_you_mean"]
+        if st.button(f"Did you mean: {q}?", key=f"didyou_{q}"):
+            search_with_suggestions(q)
+            return
 
     if suggestions.get("related_searches"):
         st.info("Related searches:")

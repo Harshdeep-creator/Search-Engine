@@ -79,17 +79,14 @@ def render_results(query: str, output: dict, processed_results):
     # Display suggestions
     # -------------------------------
     suggestions = output.get("suggestions", {})
-    if suggestions.get("corrected_query"):
-        st.info(f"Corrected query → {suggestions['corrected_query']}")
     if suggestions.get("did_you_mean"):
-        st.info("Did you mean:")
-        for q in suggestions["did_you_mean"]:
-            st.button(
-                f"🔹 {q}",
-                key=f"didyou_{q}",
-                on_click=select_suggestion,
-                args=(q,),
-            )
+        q = suggestions["did_you_mean"]
+        st.button(
+            f"Did you mean: {q}?",
+            key=f"didyou_{q}",
+            on_click=select_suggestion,
+            args=(q,),
+        )
     if suggestions.get("related_searches"):
         st.info("Related searches:")
         for q in suggestions["related_searches"]:

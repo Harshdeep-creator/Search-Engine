@@ -4,21 +4,24 @@ scipy
 scikit-learn
 
 # Semantic embeddings
-sentence-transformers
+sentence-transformers==6.3.0
 
 # Vector search
-faiss-cpu
+faiss-cpu==1.16.1
 
 # NLP utilities
 nltk
-rapidfuzz
+rapidfuzz==4.0.1
 regex
 
 # Document ingestion
 pypdf
 
 # Text summarization & LLM utilities
-transformers
+transformers==5.27.1
+
+# Web UI
+streamlit==1.69.0
 
 # Data handling
 pandas
